@@ -6,6 +6,8 @@ public class Customer {
     private String firstName;
     private String surname;
     private String address;
+    private String email;
+    private String phone;
 
     private String username;
     private String password;
@@ -17,18 +19,28 @@ public class Customer {
                     String surname, String address) {
 
         this(customerID, firstName, surname, address,
-             "kgosi", "12345", "1234");
+             "", "", "kgosi", "12345", "1234");
     }
 
     public Customer(int customerID, String firstName,
                     String surname, String address,
                     String username, String password, String pin) {
 
+        this(customerID, firstName, surname, address,
+             "", "", username, password, pin);
+    }
+
+    public Customer(int customerID, String firstName,
+                    String surname, String address,
+                    String email, String phone,
+                    String username, String password, String pin) {
+
         this.customerID = customerID;
         this.firstName = firstName;
         this.surname = surname;
         this.address = address;
-
+        this.email = email;
+        this.phone = phone;
         this.username = username;
         this.password = password;
         this.pin = pin;
@@ -36,43 +48,25 @@ public class Customer {
         accounts = new ArrayList<>();
     }
 
-    // Customer login
     public boolean login(String username, String password) {
-
-        if (this.username.equals(username)
-                && this.password.equals(password)) {
-
-            System.out.println("Login successful. Welcome "
-                    + firstName + "!");
-            return true;
-
-        } else {
-
-            System.out.println("Invalid username or password.");
-            return false;
-        }
+        return this.username.equals(username)
+                && this.password.equals(password);
     }
 
-    // Change customer PIN
     public boolean changePin(String currentPin, String newPin) {
 
         if (!this.pin.equals(currentPin)) {
-            System.out.println("Incorrect current PIN.");
             return false;
         }
 
         if (newPin == null || !newPin.matches("[0-9]{4}")) {
-            System.out.println("New PIN must contain exactly 4 digits.");
             return false;
         }
 
         this.pin = newPin;
-
-        System.out.println("PIN changed successfully!");
         return true;
     }
 
-    // Open Savings Account
     public void openSavingsAccount(int accountNumber,
                                    double initialBalance,
                                    String branch) {
@@ -81,11 +75,8 @@ public class Customer {
                 accountNumber, initialBalance, branch);
 
         accounts.add(savings);
-
-        System.out.println("Savings account opened successfully!");
     }
 
-    // Open Investment Account
     public void openInvestmentAccount(int accountNumber,
                                       double initialBalance,
                                       String branch) {
@@ -94,11 +85,8 @@ public class Customer {
                 accountNumber, initialBalance, branch);
 
         accounts.add(investment);
-
-        System.out.println("Investment account opened successfully!");
     }
 
-    // Open Cheque Account
     public void openChequeAccount(int accountNumber,
                                   double initialBalance,
                                   String branch,
@@ -110,11 +98,8 @@ public class Customer {
                 companyName, companyAddress);
 
         accounts.add(cheque);
-
-        System.out.println("Cheque account opened successfully!");
     }
 
-    // Add an existing account
     public void addAccount(Account account) {
         accounts.add(account);
     }
@@ -135,17 +120,30 @@ public class Customer {
         return address;
     }
 
+    public String getEmail() {
+        return email;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
     public ArrayList<Account> getAccounts() {
         return accounts;
     }
 
-    // Display customer details
     public void displayCustomer() {
 
         System.out.println("Customer ID: " + customerID);
         System.out.println("First Name: " + firstName);
         System.out.println("Surname: " + surname);
         System.out.println("Address: " + address);
+        System.out.println("Email: " + email);
+        System.out.println("Phone: " + phone);
         System.out.println("Number of Accounts: " + accounts.size());
     }
 }

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER"
+      spacing="12"
+      prefWidth="500"
+      prefHeight="900"
+      style="-fx-background-color: #0b1220;"
+      xmlns="http://javafx.com/javafx/25"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="DashboardController">
+
+    <padding>
+        <Insets top="25" right="30" bottom="25" left="30"/>
+    </padding>
+
+    <Label text="BANKING SYSTEM"
+           style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+
+    <Label fx:id="welcomeLabel"
+           text="Welcome!"
+           style="-fx-font-size: 18px; -fx-text-fill: #38bdf8;"/>
+
+    <Label text="CUSTOMER DASHBOARD"
+           style="-fx-font-size: 15px; -fx-text-fill: #94a3b8;"/>
+
+    <Button text="MY PROFILE"
+            prefWidth="280"
+            onAction="#handleProfile"/>
+
+    <Button text="OPEN ACCOUNT"
+            prefWidth="280"
+            onAction="#handleOpenAccount"/>
+
+    <Button text="MY ACCOUNTS"
+            prefWidth="280"
+            onAction="#handleMyAccounts"/>
+
+    <Button text="DEPOSIT"
+            prefWidth="280"
+            onAction="#handleDeposit"/>
+
+    <Button text="WITHDRAW"
+            prefWidth="280"
+            onAction="#handleWithdraw"/>
+
+    <Button text="TRANSACTION HISTORY"
+            prefWidth="280"
+            onAction="#handleTransactionHistory"/>
+
+    <Button text="CHANGE PIN"
+            prefWidth="280"
+            onAction="#handleChangePin"/>
+
+    <Button text="CHANGE PASSWORD"
+            prefWidth="280"
+            onAction="#handleChangePassword"/>
+
+    <Button text="APPLY MONTHLY INTEREST"
+            prefWidth="280"
+            onAction="#handleMonthlyInterest"/>
+
+    <Button text="LOGOUT"
+            prefWidth="280"
+            onAction="#handleLogout"/>
+
+</VBox>

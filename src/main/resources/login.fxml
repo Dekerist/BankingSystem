@@ -18,6 +18,7 @@
 
    <Button fx:id="loginButton" onAction="#handleLogin" prefWidth="250" text="LOGIN" />
         
+        <Button onAction="#handleRegister" prefWidth="250" text="CREATE ACCOUNT" />
     <Label fx:id="messageLabel" style="-fx-text-fill: white;" text="" />
 
 </VBox>
